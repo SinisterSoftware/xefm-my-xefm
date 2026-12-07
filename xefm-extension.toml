@@ -1,0 +1,101 @@
+[extension]
+id = "my-xefm"
+version = "0.1.1"
+api_version = 1
+name = "My XeFM"
+description = "Personal sort order, filters, image decoders, lexers, layout and docs action."
+min_xefm = "1.13.0"
+platforms = ["windows"]
+updates = "github:SinisterSoftware/xefm-my-xefm"
+
+[contributes.actions]
+"my.open-docs" = { entry = "my_xefm.actions:open_docs", description = "Open the XeFM docs on GitHub" }
+
+[contributes.key_suggestions]
+"my.open-docs" = ["Ctrl-F1"]
+
+[contributes.themes.Phosphor]
+base = "Dark+"
+post_effect = "crt"
+animation = "rain"
+opacity = 0.6
+background = [4, 15, 7]
+foreground = [51, 245, 121]
+muted = [33, 138, 74]
+accent = [60, 235, 122]
+accent2 = [124, 255, 168]
+surface = [11, 38, 20]
+selection = [24, 105, 54]
+status = [12, 40, 22]
+footer = [22, 68, 40]
+
+[contributes.themes.Phosphor.file_types]
+directory = [150, 255, 150]
+link = [124, 255, 168]
+
+[contributes.themes.Phosphor.cursor]
+active = [180, 255, 180]
+inactive = [60, 150, 90]
+
+[contributes.themes.Phosphor.syntax]
+keyword = [130, 255, 150]
+string = [90, 220, 120]
+comment = [36, 140, 78]
+number = [150, 255, 130]
+operator = [70, 210, 110]
+builtin = [150, 255, 170]
+name = [60, 235, 120]
+
+[contributes.filters]
+images = { pattern = ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.tif", "*.tiff"] }
+today = "my_xefm.filters:TODAY"
+yesterday = "my_xefm.filters:YESTERDAY"
+
+[contributes.image_decoders]
+".pdf" = "my_xefm.decoders:open_pdf_first_page"
+".heic" = "my_xefm.decoders:open_magick"
+".heif" = "my_xefm.decoders:open_magick"
+".avci" = "my_xefm.decoders:open_magick"
+".jxl" = "my_xefm.decoders:open_magick"
+".xcf" = "my_xefm.decoders:open_magick"
+".exr" = "my_xefm.decoders:open_magick"
+".psb" = "my_xefm.decoders:open_magick"
+".dcm" = "my_xefm.decoders:open_magick"
+".dng" = "my_xefm.decoders:open_magick"
+".cr2" = "my_xefm.decoders:open_magick"
+".cr3" = "my_xefm.decoders:open_magick"
+".crw" = "my_xefm.decoders:open_magick"
+".nef" = "my_xefm.decoders:open_magick"
+".nrw" = "my_xefm.decoders:open_magick"
+".arw" = "my_xefm.decoders:open_magick"
+".srf" = "my_xefm.decoders:open_magick"
+".sr2" = "my_xefm.decoders:open_magick"
+".orf" = "my_xefm.decoders:open_magick"
+".raf" = "my_xefm.decoders:open_magick"
+".rw2" = "my_xefm.decoders:open_magick"
+".pef" = "my_xefm.decoders:open_magick"
+".srw" = "my_xefm.decoders:open_magick"
+".x3f" = "my_xefm.decoders:open_magick"
+".3fr" = "my_xefm.decoders:open_magick"
+".mrw" = "my_xefm.decoders:open_magick"
+".kdc" = "my_xefm.decoders:open_magick"
+".dcr" = "my_xefm.decoders:open_magick"
+".erf" = "my_xefm.decoders:open_magick"
+".mef" = "my_xefm.decoders:open_magick"
+".iiq" = "my_xefm.decoders:open_magick"
+".rwl" = "my_xefm.decoders:open_magick"
+".svg" = "my_xefm.decoders:open_svg"
+".dwg" = "my_xefm.decoders:open_dwg_thumbnail"
+
+[contributes.lexers]
+"*.mnl" = "newlisp"
+"*.cui" = "xml"
+
+[contributes.layouts.age]
+label = "Name, size and date"
+columns = [
+  "name",
+  "ext",
+  { attr = "size", format = "my_xefm.formats:size_format", width = 7, align = "right" },
+  { attr = "mtime", format = "my_xefm.formats:age_format", width = 10, align = "right", priority = 1 },
+]
